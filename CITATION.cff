@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper listed below."
+title: "Reference implementation and benchmark analysis for SHAP-guided LightGBM phishing URL detection in QR code and NFC applications"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Eltoukhy
+    given-names: Ahmed E.
+    orcid: "https://orcid.org/0009-0008-5830-3190"
+    affiliation: "Computer Science Department, Higher Institute of Management and Information Technology, Kafr Elsheikh, Egypt"
+  - family-names: Kaseb
+    given-names: Moustafa R.
+    orcid: "https://orcid.org/0000-0001-9135-3271"
+    affiliation: "Computer Science Department, Faculty of Computers and Artificial Intelligence, Fayoum University, Fayoum, Egypt"
+preferred-citation:
+  type: article
+  title: "An Explainable SHAP-Guided LightGBM Framework for Phishing URL Detection in QR Code and NFC Applications"
+  authors:
+    - family-names: Eltoukhy
+      given-names: Ahmed E.
+      orcid: "https://orcid.org/0009-0008-5830-3190"
+    - family-names: Kaseb
+      given-names: Moustafa R.
+      orcid: "https://orcid.org/0000-0001-9135-3271"
+  journal: "International Journal of Information Technology and Computer Science (IJITCS)"
+  year: 2026
+  notes: "Manuscript under review, manuscript ID PAPER025002"

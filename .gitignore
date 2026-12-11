@@ -1,0 +1,20 @@
+# inputs fetched by get_data.py
+PhiUSIIL_Phishing_URL_Dataset.csv
+pt.csv
+top-1m.csv
+_phiusiil.zip
+_top-1m.csv.zip
+
+# intermediate arrays and per-run outputs written into the working directory
+*.npy
+phiusiil_urls.csv
+/results_exp1.csv
+/results_exp1_raw.csv
+/results_exp2.csv
+/results_exp2b.csv
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/

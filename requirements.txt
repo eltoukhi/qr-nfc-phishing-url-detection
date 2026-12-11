@@ -1,0 +1,5 @@
+# Environment used for exp1.py, exp2.py, exp2b.py and reproduce_table12.py.
+# Verified on Python 3.10.12.
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.7.2

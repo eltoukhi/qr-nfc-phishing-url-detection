@@ -1,0 +1,7 @@
+# Environment for pipeline/ (the paper's SHAP-guided LightGBM method).
+# Versions follow the paper's Section 4.1 computing environment.
+-r requirements.txt
+lightgbm==4.7.0
+shap==0.54.1
+xgboost==3.4.1
+catboost==1.2.10
