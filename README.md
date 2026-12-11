@@ -2,7 +2,7 @@
 
 Code and results for the manuscript:
 
-> **An Explainable SHAP-Guided LightGBM Framework for Phishing URL Detection in QR Code and NFC Applications**  
+> **Measured Limits of URL-String Phishing Detection: A SHAP-Guided LightGBM Study on a Separable Benchmark**  
 > Ahmed E. Eltoukhy, Computer Science Department, Higher Institute of Management and Information Technology, Kafr Elsheikh, Egypt  
 > Moustafa R. Kaseb, Computer Science Department, Faculty of Computers and Artificial Intelligence, Fayoum University, Fayoum, Egypt  
 > Submitted, 2026.
@@ -154,8 +154,8 @@ The benchmark analysis was verified with Python 3.10.12, pandas 2.2.3, numpy 2.1
 
 ```bibtex
 @unpublished{eltoukhy2026shap,
-  title  = {An Explainable {SHAP}-Guided {LightGBM} Framework for Phishing {URL}
-            Detection in {QR} Code and {NFC} Applications},
+  title  = {Measured Limits of {URL}-String Phishing Detection: A {SHAP}-Guided
+            {LightGBM} Study on a Separable Benchmark},
   author = {Eltoukhy, Ahmed E. and Kaseb, Moustafa R.},
   year   = {2026},
   note   = {Submitted}

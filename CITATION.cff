@@ -15,7 +15,7 @@ authors:
     affiliation: "Computer Science Department, Faculty of Computers and Artificial Intelligence, Fayoum University, Fayoum, Egypt"
 preferred-citation:
   type: unpublished
-  title: "An Explainable SHAP-Guided LightGBM Framework for Phishing URL Detection in QR Code and NFC Applications"
+  title: "Measured Limits of URL-String Phishing Detection: A SHAP-Guided LightGBM Study on a Separable Benchmark"
   authors:
     - family-names: Eltoukhy
       given-names: Ahmed E.
