@@ -13,12 +13,19 @@ QR codes and NFC tags deliver a URL that the user cannot inspect before opening 
 
 | Path | What it is |
 | --- | --- |
-| `pipeline/` | Protocol for the screening pipeline of Section 3: 24 URL-string features, SHAP-guided selection of 20, LightGBM configuration, stratified 70/15/15 split and seeds. |
+| `pipeline/` | Protocol notes for the screening pipeline of Section 3 (the scripts themselves sit at the repository root). |
 | `features.py` | Feature extractor used by the benchmark analysis: 26 generic URL-string features, plus the `https://www.<domain>/` shape rule. |
 | `exp1.py` | Experiment 1: separability of PhiUSIIL against two rule baselines, logistic regression and gradient boosting on the 26 generic features. Three seeds. |
 | `exp2.py` | Experiment 2: transfer between PhiUSIIL and a PhishTank/Tranco corpus, negatives written as `https://<domain>`. |
 | `exp2b.py` | Experiment 2, second variant: negatives written as `https://www.<domain>/`. |
 | `reproduce_table12.py` | Rebuilds the transfer table from the frozen URL snapshots in `data/`. |
+| `features24.py` | The 24 URL-string features of Appendix A, computed from the URL string alone. |
+| `run_10seeds.py` | SHAP-guided LightGBM over the ten seeds; writes the per-seed rows behind Tables 3 and 4 and the per-seed SHAP ranking. |
+| `rerun_all.py` | The six stages behind Tables 5 to 10, one stage per call. |
+| `stats_v5.py` | Means, standard deviations, confidence intervals and the paired Wilcoxon and Holm statistics, into `results/pipeline/stats.json`. |
+| `make_figs.py` | Figures 2 to 5 from the result files. |
+| `checks_shape_and_logreg.py` | The shape rule over ten seeds and the logistic regression over three, behind Table 11. |
+| `SEEDS_AND_COMMANDS.md` | Seeds, protocol as implemented, one command per table, runtimes, environment. |
 | `get_data.py` | Downloads the three public inputs into the repository root. |
 | `results/` | Result files, including the reproduction run of 2026-12-11. |
 
@@ -65,6 +72,24 @@ python exp2b.py               # same with www-formatted negatives
 
 `exp1.py` writes `results_exp1.csv` and `results_exp1_raw.csv`; `reproduce_table12.py` writes `results/table12_reproduced.csv`.
 
+The screening pipeline needs its own environment and runs the ten seeds:
+
+```bash
+pip install -r requirements-pipeline.txt
+python run_10seeds.py                  # Tables 3 and 4: SHAP selection and per-seed rows
+python rerun_all.py --stage models24   # Tables 3 and 4: six model families
+python rerun_all.py --stage models50   # Table 5
+python rerun_all.py --stage ablation   # Table 6
+python rerun_all.py --stage ksweep     # Tables 7 and 8
+python rerun_all.py --stage hparams    # Table 9
+python rerun_all.py --stage error      # Table 10
+python stats_v5.py                     # every derived statistic
+python make_figs.py                    # Figures 2 to 5
+python checks_shape_and_logreg.py      # Table 11, rule and logistic rows
+```
+
+Every stage writes into `results/pipeline/`. `run_10seeds.py` caches the feature matrix in `X24.npy` on its first run, which takes about three minutes for 235,795 URLs, and the later stages reuse it. A single stage can be run on chosen seeds with `--seeds 42,7`.
+
 ## Results
 
 Percentages throughout. The two sections are separate: the benchmark analysis is produced by the scripts in this repository and its outputs are in `results/`; the screening-pipeline figures are the values reported in the paper.
@@ -103,7 +128,7 @@ Table 3, the screening pipeline over ten seeds (mean ± SD):
 | SHAP-LightGBM (proposed) | 20 | 99.781 ± 0.020 | 99.977 ± 0.020 | 99.513 ± 0.032 | 99.744 ± 0.024 |
 | LightGBM, all features | 24 | 99.781 ± 0.020 | 99.977 ± 0.020 | 99.513 ± 0.032 | 99.744 ± 0.024 |
 
-These are the figures the paper reports for its own runs. `pipeline/README.md` records the protocol they implement.
+These are the figures the paper reports for its own runs. `run_10seeds.py` and `rerun_all.py` produce them, and the per-seed rows behind them are in `results/pipeline/`.
 
 ## Notes on reproduction
 
@@ -111,9 +136,19 @@ These are the figures the paper reports for its own runs. `pipeline/README.md` r
 - `exp2.py` and `exp2b.py` rebuild the second corpus from the live PhishTank and Tranco feeds, so their numbers move as those feeds roll. On 2026-12-11 a fresh PhishTank feed (42,232 verified URLs, against 42,236 at snapshot time) changed the reverse-transfer F1 from 20.96% to 61.99% for variant A and from 99.47% to 98.64% for variant B. Use `reproduce_table12.py` for the reported figures.
 - `data/corpus2_www.csv` is derived deterministically from `data/corpus2.csv` (its 10,000 phishing URLs) and the Tranco top-10,000 domains, so the www variant is reproducible from the snapshots alone.
 
+## Seeds
+
+The ten seeds are 42, 7, 2026, 13, 101, 555, 1234, 2024, 3141 and 2718. A seed drives both the split and the model's `random_state`, so one seed reproduces one complete run. Table 11's rule and logistic rows use the first three seeds; every other table uses all ten.
+
+## Recorded outputs
+
+`results/` holds the benchmark-analysis files, and `results/pipeline/` the per-run files behind Tables 3 to 10: one row per model per seed for the six model families (`models24.csv`, `models50.csv`), the feature-set ablation, the k sweep, the hyperparameter grid, the error counts by URL length, the per-seed SHAP ranking, the SHAP-guided run with TP, FP, FN and TN, and `stats.json` with every derived statistic.
+
+Three things are deliberately not in the repository because the scripts regenerate them: the PhiUSIIL dataset itself (public on UCI, fetched by `get_data.py`), the cached feature arrays `X24.npy` and `y.npy` (about 45 MB, rebuilt on the first run), and the ten per-URL error listings `results/pipeline/errors_seed<seed>.csv` (about 2 MB each, written by the error stage).
+
 ## Environment
 
-Verified with Python 3.10.12, pandas 2.2.3, numpy 2.1.3 and scikit-learn 1.7.2 on a laptop CPU. Experiment 1 runs in about 25 s, the transfer experiments in under 10 s each. The pipeline in `pipeline/` needs LightGBM and SHAP; `requirements-pipeline.txt` pins the versions stated in the paper.
+The benchmark analysis was verified with Python 3.10.12, pandas 2.2.3, numpy 2.1.3 and scikit-learn 1.7.2 on a laptop CPU; experiment 1 runs in about 25 s and the transfer experiments in under 10 s each. The pipeline was run with Python 3.10.12, LightGBM 4.7.0, SHAP 0.49.1, XGBoost 3.2.0, CatBoost 1.2.10, scikit-learn 1.7.2, pandas 2.3.3, numpy 2.2.6 and scipy 1.15.3, pinned in `requirements-pipeline.txt`. `SEEDS_AND_COMMANDS.md` records the runtimes.
 
 ## Citation
 
