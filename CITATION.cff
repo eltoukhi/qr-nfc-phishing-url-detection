@@ -14,7 +14,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-9135-3271"
     affiliation: "Computer Science Department, Faculty of Computers and Artificial Intelligence, Fayoum University, Fayoum, Egypt"
 preferred-citation:
-  type: article
+  type: unpublished
   title: "An Explainable SHAP-Guided LightGBM Framework for Phishing URL Detection in QR Code and NFC Applications"
   authors:
     - family-names: Eltoukhy
@@ -23,6 +23,5 @@ preferred-citation:
     - family-names: Kaseb
       given-names: Moustafa R.
       orcid: "https://orcid.org/0000-0001-9135-3271"
-  journal: "International Journal of Information Technology and Computer Science (IJITCS)"
   year: 2026
-  notes: "Manuscript under review, manuscript ID PAPER025002"
+  notes: "Manuscript"
