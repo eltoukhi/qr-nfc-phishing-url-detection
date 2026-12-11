@@ -5,7 +5,7 @@ Code and results for the manuscript:
 > **An Explainable SHAP-Guided LightGBM Framework for Phishing URL Detection in QR Code and NFC Applications**  
 > Ahmed E. Eltoukhy, Computer Science Department, Higher Institute of Management and Information Technology, Kafr Elsheikh, Egypt  
 > Moustafa R. Kaseb, Computer Science Department, Faculty of Computers and Artificial Intelligence, Fayoum University, Fayoum, Egypt  
-> Manuscript, 2026.
+> Submitted, 2026.
 
 QR codes and NFC tags deliver a URL that the user cannot inspect before opening it, so screening has to work on the URL string alone. This repository holds a reference implementation of the method described in the paper, together with the benchmark analysis reported in Sections 4.6 to 4.8.
 
@@ -123,7 +123,7 @@ Verified with Python 3.10.12, pandas 2.2.3, numpy 2.1.3 and scikit-learn 1.7.2 o
             Detection in {QR} Code and {NFC} Applications},
   author = {Eltoukhy, Ahmed E. and Kaseb, Moustafa R.},
   year   = {2026},
-  note   = {Manuscript}
+  note   = {Submitted}
 }
 ```
 
